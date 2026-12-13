@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/prince-legacy-mobile/"
+title = "Prince Legacy Decor Mobile"
+description = "A separate Expo shopping app for the nine-item Prince Legacy Decor Division IV collection, with a persistent cart and Stripe-hosted card checkout."
+version = "1.0.0"
+id = "artifacts/prince-legacy-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/prince-legacy-mobile/" ]
+localPort = 21175
+
+[services.development]
+run = "pnpm --filter @workspace/prince-legacy-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prince-legacy-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/prince-legacy-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "21175"
+BASE_PATH = "/prince-legacy-mobile/"

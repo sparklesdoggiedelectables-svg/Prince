@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Prince Legacy Decor PWA"
+description = "An installable progressive web app for browsing the Prince Legacy Decor dog-home collection, building a saved cart, and opening secure Stripe Checkout when shipping is configured."
+version = "1.0.0"
+id = "artifacts/prince-legacy-pwa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22536
+
+[services.development]
+run = "pnpm --filter @workspace/prince-legacy-pwa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prince-legacy-pwa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/prince-legacy-pwa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22536"
+BASE_PATH = "/"
