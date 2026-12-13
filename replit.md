@@ -47,8 +47,9 @@ Division IV is Prince Legacy Decor, with nine approved fountains, bowls, feeders
 ## User preferences
 
 - Keep the mobile app and PWA as separate apps.
-- Do not assume the proposed $9.99 shipping amount is approved; shipping was deferred.
+- The proposed $9.99 shipping amount was not approved; the current policy is included shipping for U.S. orders.
 - The domain `sparkleandstretch.org` was found parked. Do not describe either app as live there until the domain is connected and publishing is approved.
+- Shipping is included for U.S. orders, listed prices include tax, and the stated policy is 30-day exchanges with no refunds except where required by law.
 
 ## Gotchas
 

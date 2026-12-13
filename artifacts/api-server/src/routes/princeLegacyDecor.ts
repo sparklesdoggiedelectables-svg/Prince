@@ -28,7 +28,7 @@ function getShippingSetup() {
     rateId: configured ? rateId : undefined,
     countries: configured ? [...new Set(countries)] : [],
     notice: configured
-      ? "Shipping will be calculated using the configured delivery rate."
+      ? "Shipping is included for eligible U.S. orders."
       : "Secure checkout is unavailable while shipping rates are being configured.",
   };
 }
@@ -141,6 +141,12 @@ router.post("/prince-legacy-decor/checkout", async (req, res): Promise<void> => 
           allowed_countries: shipping.countries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
         },
         shipping_options: [{ shipping_rate: shipping.rateId }],
+        custom_text: {
+          submit: {
+            message:
+              "Shipping is included for U.S. orders. Prices include tax. Exchanges are accepted within 30 days; no refunds except where required by law.",
+          },
+        },
         success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/cart?checkout=cancelled`,
         metadata: {

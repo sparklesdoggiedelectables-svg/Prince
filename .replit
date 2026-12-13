@@ -21,3 +21,9 @@ timeoutMs = 20000
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.development]
+PRINCE_LEGACY_SHIPPING_COUNTRIES = "US"
+PRINCE_LEGACY_SHIPPING_RATE_ID = "shr_1UmG7JGcaNlZHZpYq4gQ8Bbl"

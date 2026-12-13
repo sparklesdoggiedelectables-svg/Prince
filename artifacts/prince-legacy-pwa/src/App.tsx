@@ -262,12 +262,15 @@ function CartPage() {
         <h2>Order summary</h2>
         <div className="summary-line"><span>Items</span><span>{cart.reduce((sum, line) => sum + line.quantity, 0)}</span></div>
         <div className="summary-line summary-total"><span>Subtotal</span><span data-testid="text-cart-subtotal">{formatPrice(subtotal)}</span></div>
+        <div className="summary-line"><span>Shipping</span><span>Included (U.S.)</span></div>
+        <div className="summary-line"><span>Tax</span><span>Included in prices</span></div>
         <button className="button" onClick={checkout} disabled={loading || !checkoutEnabled || checkoutMutation.isPending || cartProducts.length === 0} data-testid="button-checkout">
           {checkoutMutation.isPending ? 'Preparing checkout…' : 'Continue to checkout'} <ArrowRight size={14} />
         </button>
         {loading && <p className="quiet-note" role="status">Checking checkout availability…</p>}
         {!loading && !checkoutEnabled && <p className="quiet-note" data-testid="text-checkout-disabled">Checkout is not available yet. Shipping is still being configured; your bag will stay saved on this device.</p>}
         {checkoutMutation.isError && <p className="quiet-note" role="alert" data-testid="text-checkout-error">Checkout could not be started. Your bag is still saved. Please try again.</p>}
+        <p className="quiet-note" data-testid="text-return-policy">Exchanges are accepted within 30 days. No refunds, except where required by law.</p>
         <p className="quiet-note">Payment details are entered only on Stripe’s secure checkout page. This site never collects card data.</p>
       </aside>
     </div>}

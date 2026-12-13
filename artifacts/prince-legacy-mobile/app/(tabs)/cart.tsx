@@ -232,6 +232,14 @@ export default function CartScreen() {
                   {formatPrice(subtotal)}
                 </Text>
               </View>
+              <View style={styles.summaryRow}>
+                <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Shipping</Text>
+                <Text style={[styles.summaryValue, { color: colors.foreground }]}>Included (U.S.)</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={[styles.summaryLabel, { color: colors.mutedForeground }]}>Tax</Text>
+                <Text style={[styles.summaryValue, { color: colors.foreground }]}>Included in prices</Text>
+              </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !checkoutEnabled || checkoutMutation.isPending }}
@@ -287,6 +295,9 @@ export default function CartScreen() {
               <Text style={[styles.securityNote, { color: colors.mutedForeground }]}>
                 Card details are entered only on Stripe’s secure checkout page.
               </Text>
+              <Text style={[styles.policyNote, { color: colors.mutedForeground }]} testID="text-return-policy">
+                Exchanges are accepted within 30 days. No refunds, except where required by law.
+              </Text>
             </View>
           </>
         )}
@@ -321,6 +332,7 @@ const styles = StyleSheet.create({
   primaryButton: { minHeight: 48, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, borderRadius: 24 },
   primaryButtonText: { fontFamily: 'DMSans_700Bold', fontSize: 13 },
   securityNote: { textAlign: 'center', fontFamily: 'DMSans_400Regular', fontSize: 11, lineHeight: 16 },
+  policyNote: { textAlign: 'center', fontFamily: 'DMSans_400Regular', fontSize: 11, lineHeight: 16 },
   notice: { fontFamily: 'DMSans_400Regular', fontSize: 12, lineHeight: 18 },
   state: { minHeight: 230, alignItems: 'center', justifyContent: 'center', gap: 12 },
   stateTitle: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 20 },
